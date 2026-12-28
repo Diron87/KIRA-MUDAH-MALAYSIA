@@ -1,4 +1,4 @@
-name: Build KIRA MUDAH MALAYSIA 2.0 FINAL RESET PENDAPATAN
+name: Build KIRA MUDAH MALAYSIA 2.0 RESET SEMUA ANGKA
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="KIRA_MUDAH_MALAYSIA_2.0_FINAL_RESET_PENDAPATAN.zip"
+          ZIP_FILE="KIRA_MUDAH_MALAYSIA_2.0_RESET_SEMUA_ANGKA.zip"
           test -f "$ZIP_FILE" || { echo "Missing $ZIP_FILE in repository root"; exit 1; }
           unzip -o "$ZIP_FILE" -d "$RUNNER_TEMP/kira-final"
           PROJECT="$RUNNER_TEMP/kira-final/KiraMudahMalaysia"
@@ -46,7 +46,7 @@ jobs:
       - name: Upload APK and AAB
         uses: actions/upload-artifact@v4
         with:
-          name: KIRA-MUDAH-MALAYSIA-2.0-FINAL-RESET-PENDAPATAN
+          name: KIRA-MUDAH-MALAYSIA-2.0-RESET-SEMUA-ANGKA
           path: |
             ${{ runner.temp }}/kira-final/KiraMudahMalaysia/app/build/outputs/apk/debug/*.apk
             ${{ runner.temp }}/kira-final/KiraMudahMalaysia/app/build/outputs/bundle/release/*.aab
