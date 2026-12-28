@@ -1,4 +1,4 @@
-name: Build KIRA MUDAH MALAYSIA 2.0
+name: Build KIRA MUDAH MALAYSIA 2.0 FINAL
 
 on:
   workflow_dispatch:
@@ -15,18 +15,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Locate and extract KIRA MUDAH MALAYSIA 2.0 ZIP
+      - name: Extract combined version 2.0 project
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="KIRA_MUDAH_MALAYSIA_2.0.zip"
-          if [ ! -f "$ZIP_FILE" ]; then
-            echo "ERROR: $ZIP_FILE was not found in the repository root."
-            echo "Upload the ZIP to the top level of the repository, beside the .github folder."
-            exit 1
-          fi
-          unzip -o "$ZIP_FILE" -d "$RUNNER_TEMP/kira2"
-          PROJECT="$RUNNER_TEMP/kira2/KiraMudahMalaysia"
+          ZIP_FILE="KIRA_MUDAH_MALAYSIA_2.0_GABUNGAN_FINAL.zip"
+          test -f "$ZIP_FILE" || { echo "Missing $ZIP_FILE in repository root"; exit 1; }
+          unzip -o "$ZIP_FILE" -d "$RUNNER_TEMP/kira-final"
+          PROJECT="$RUNNER_TEMP/kira-final/KiraMudahMalaysia"
           test -f "$PROJECT/settings.gradle"
           test -f "$PROJECT/app/build.gradle"
           test -f "$PROJECT/app/src/main/assets/index.html"
@@ -43,18 +39,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK and release AAB from version 2.0 source
+      - name: Build debug APK and release AAB
         shell: bash
-        run: |
-          set -euo pipefail
-          gradle -p "$PROJECT_DIR" assembleDebug bundleRelease
+        run: gradle -p "$PROJECT_DIR" assembleDebug bundleRelease
 
-      - name: Upload version 2.0 build files
+      - name: Upload APK and AAB
         uses: actions/upload-artifact@v4
         with:
-          name: KIRA-MUDAH-MALAYSIA-2.0-BUILD
+          name: KIRA-MUDAH-MALAYSIA-2.0-GABUNGAN-FINAL
           path: |
-            ${{ runner.temp }}/kira2/KiraMudahMalaysia/app/build/outputs/apk/debug/*.apk
-            ${{ runner.temp }}/kira2/KiraMudahMalaysia/app/build/outputs/bundle/release/*.aab
+            ${{ runner.temp }}/kira-final/KiraMudahMalaysia/app/build/outputs/apk/debug/*.apk
+            ${{ runner.temp }}/kira-final/KiraMudahMalaysia/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 14
